@@ -125,19 +125,28 @@ function updateControls() {
     ui.openSettings.disabled = locked;
 }
 
-function generateQuestion() {
-    let a;
-    let b;
+const recentQuestions = [];
 
-    if (typeof mode === 'number') {
-        a = mode;
-        b = randomInt(10);
-        if (Math.random() < 0.5) [a, b] = [b, a];
-    } else {
-        const { min = 1, max } = DIFFICULTIES[mode];
-        a = randomInt(max, min);
-        b = randomInt(max, min);
+function generateQuestion() {
+    const isTraining = typeof mode === 'number';
+    const { min = 1, max } = isTraining ? { max: 10 } : DIFFICULTIES[mode];
+    const [firstMin, firstMax] = isTraining ? [mode, mode] : [min, max];
+    const availableQuestions = [];
+
+    for (let a = firstMin; a <= firstMax; a++) {
+        for (let b = min; b <= max; b++) {
+            const key = `${Math.min(a, b)} × ${Math.max(a, b)}`;
+            if (!recentQuestions.includes(key)) {
+                availableQuestions.push({ a, b, key });
+            }
+        }
     }
+
+    let { a, b, key } = availableQuestions[randomInt(availableQuestions.length) - 1];
+    if (isTraining && Math.random() < 0.5) [a, b] = [b, a];
+
+    recentQuestions.push(key);
+    if (recentQuestions.length > 2) recentQuestions.shift();
 
     question = { expression: `${a} × ${b}`, answer: a * b };
     ui.question.textContent = `${question.expression} = ?`;
