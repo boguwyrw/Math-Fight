@@ -386,4 +386,35 @@ ui.restart.addEventListener('click', () => {
 });
 
 updateDifficulty();
+const fullscreenButton = byId('fullscreen');
+const fullscreenStatus = byId('fullscreen-status');
+const fullscreenElement = () => document.fullscreenElement || document.webkitFullscreenElement;
+
+function updateFullscreenButton() {
+    fullscreenButton.setAttribute('aria-pressed', String(Boolean(fullscreenElement())));
+}
+
+fullscreenButton.addEventListener('click', async () => {
+    fullscreenStatus.hidden = true;
+    const active = Boolean(fullscreenElement());
+    const target = active ? document : document.documentElement;
+    const toggle = active
+        ? document.exitFullscreen || document.webkitExitFullscreen
+        : target.requestFullscreen || target.webkitRequestFullscreen;
+
+    if (!toggle) {
+        fullscreenStatus.hidden = false;
+        return;
+    }
+
+    try {
+        await toggle.call(target);
+    } catch {
+        fullscreenStatus.hidden = false;
+    }
+});
+
+document.addEventListener('fullscreenchange', updateFullscreenButton);
+document.addEventListener('webkitfullscreenchange', updateFullscreenButton);
+
 resetGame();
