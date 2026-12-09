@@ -139,7 +139,7 @@ button:disabled {
     isolation: isolate;
     container-type: inline-size;
     overflow: hidden;
-    min-height: clamp(16rem, 42vw, 20rem);
+    min-height: clamp(16rem, 42vw, 24rem);
     border: 2px solid var(--line);
     border-radius: 1rem;
     background: linear-gradient(#090d16, #131c31 60%, #1e293b);
