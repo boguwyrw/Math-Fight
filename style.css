@@ -72,6 +72,65 @@ button:disabled {
     box-shadow: 0 10px 24px #02061775;
 }
 
+.home {
+    width: min(100%, 42rem);
+    padding: clamp(1.25rem, 6vw, 3.5rem);
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 0, #292a3c, var(--panel) 70%);
+}
+
+.home-emblem {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: clamp(2rem, 6vw, 3rem);
+}
+
+.home h1 {
+    font-size: clamp(2.4rem, 8vw, 4.5rem);
+    line-height: 1.05;
+}
+
+.home-modes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-top: clamp(1.5rem, 5vw, 2.5rem);
+}
+
+.home-mode {
+    --mode-accent: var(--gold);
+    display: grid;
+    justify-items: center;
+    gap: 0.3rem;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.8rem;
+    background: var(--tile);
+    color: #f3f4f6;
+    font-size: clamp(1.05rem, 4vw, 1.4rem);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.home-mode--division { --mode-accent: var(--green); }
+.home-mode:hover { border-color: var(--mode-accent); background: #29364a; }
+.home-mode:active { background: #33445b; }
+
+.home-symbol {
+    color: var(--mode-accent);
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.game-home {
+    color: var(--gold);
+    font-size: 1.35rem;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.game-home:hover { background: #fbbf2438; }
+
 .hud {
     display: flex;
     flex-wrap: wrap;
@@ -518,6 +577,8 @@ noscript {
 }
 
 @media (max-width: 35rem) {
+    .home-modes { grid-template-columns: 1fr; }
+
     .challenge {
         grid-template-columns: 1fr;
         text-align: center;
