@@ -896,8 +896,8 @@
             if (typeof mode === 'number') {
                 ui.difficulty.textContent = `Trening: Tabliczka ×${mode}`;
             } else {
-                const { name, max } = DIFFICULTIES[mode];
-                ui.difficulty.textContent = `Poziom: ${name} (1–${max})`;
+                const { name, min, max } = DIFFICULTIES[mode];
+                ui.difficulty.textContent = `Poziom: ${name} (${min}–${max})`;
             }
 
             for (const button of ui.settings.querySelectorAll('[data-mode]')) {
