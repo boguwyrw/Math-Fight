@@ -130,6 +130,10 @@ button:disabled {
     background: #39291b;
 }
 
+.game {
+    width: min(100%, 56rem);
+}
+
 .arena {
     position: relative;
     isolation: isolate;
