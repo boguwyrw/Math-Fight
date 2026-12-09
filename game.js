@@ -40,6 +40,7 @@ const ui = {
 
 const MAX_HEALTH = 5;
 const START_MESSAGE = 'Wpisz wynik i naciśnij Enter lub użyj przycisku ATAK.';
+const isDivision = new URLSearchParams(location.search).get('tryb') === 'dzielenie';
 const DIFFICULTIES = {
     easy: { name: 'Łatwy', min: 1, max: 5 },
     medium: { name: 'Standardowy', min: 5, max: 10 },
@@ -135,7 +136,7 @@ function generateQuestion() {
 
     for (let a = firstMin; a <= firstMax; a++) {
         for (let b = min; b <= max; b++) {
-            const key = `${Math.min(a, b)} × ${Math.max(a, b)}`;
+            const key = isDivision ? `${a * b} ÷ ${a}` : `${Math.min(a, b)} × ${Math.max(a, b)}`;
             if (!recentQuestions.includes(key)) {
                 availableQuestions.push({ a, b, key });
             }
@@ -143,12 +144,14 @@ function generateQuestion() {
     }
 
     let { a, b, key } = availableQuestions[randomInt(availableQuestions.length) - 1];
-    if (isTraining && Math.random() < 0.5) [a, b] = [b, a];
+    if (isTraining && !isDivision && Math.random() < 0.5) [a, b] = [b, a];
 
     recentQuestions.push(key);
     if (recentQuestions.length > 2) recentQuestions.shift();
 
-    question = { expression: `${a} × ${b}`, answer: a * b };
+    question = isDivision
+        ? { expression: key, answer: b }
+        : { expression: `${a} × ${b}`, answer: a * b };
     ui.question.textContent = `${question.expression} = ?`;
     ui.input.value = '';
     updateControls();
@@ -156,7 +159,7 @@ function generateQuestion() {
 
 function updateDifficulty() {
     if (typeof mode === 'number') {
-        ui.difficulty.textContent = `Trening: Tabliczka ×${mode}`;
+        ui.difficulty.textContent = isDivision ? `Trening: Dzielenie przez ${mode}` : `Trening: Tabliczka ×${mode}`;
     } else {
         const { name, min, max } = DIFFICULTIES[mode];
         ui.difficulty.textContent = `Poziom: ${name} (${min}–${max})`;
@@ -350,8 +353,8 @@ for (let table = 2; table <= 10; table++) {
     const button = document.createElement('button');
     button.type = 'button';
     button.dataset.mode = table;
-    button.textContent = `×${table}`;
-    button.setAttribute('aria-label', `Tabliczka mnożenia przez ${table}`);
+    button.textContent = isDivision ? `÷${table}` : `×${table}`;
+    button.setAttribute('aria-label', isDivision ? `Dzielenie przez ${table}` : `Tabliczka mnożenia przez ${table}`);
     ui.tables.append(button);
 }
 
@@ -385,7 +388,6 @@ ui.restart.addEventListener('click', () => {
     ui.input.focus({ preventScroll: true });
 });
 
-updateDifficulty();
 const fullscreenButton = byId('fullscreen');
 const fullscreenStatus = byId('fullscreen-status');
 const fullscreenElement = () => document.fullscreenElement || document.webkitFullscreenElement;
@@ -417,4 +419,13 @@ fullscreenButton.addEventListener('click', async () => {
 document.addEventListener('fullscreenchange', updateFullscreenButton);
 document.addEventListener('webkitfullscreenchange', updateFullscreenButton);
 
+if (isDivision) {
+    const title = 'Dzielenie vs Nieumarli';
+    document.title = `${title} | Math Heroes`;
+    byId('game-title').textContent = title;
+    byId('range-description').textContent = 'Wybierz zakres dzielników i wyników.';
+    byId('tables-title').textContent = 'Trening dzielenia przez wybraną liczbę';
+}
+
+updateDifficulty();
 resetGame();
