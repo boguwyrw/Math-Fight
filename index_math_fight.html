@@ -654,8 +654,8 @@
         <p class="dialog-copy">Wybierz zakres liczb do mnożenia.</p>
         <div class="modes">
             <button type="button" data-mode="easy" aria-pressed="false">🛡️ Łatwy <span>Liczby od 1 do 5</span></button>
-            <button type="button" data-mode="medium" aria-pressed="true">⚔️ Standardowy <span>Liczby od 1 do 10</span></button>
-            <button type="button" data-mode="hard" aria-pressed="false">🔥 Trudny <span>Liczby od 1 do 12</span></button>
+            <button type="button" data-mode="medium" aria-pressed="true">⚔️ Standardowy <span>Liczby od 5 do 10</span></button>
+            <button type="button" data-mode="hard" aria-pressed="false">🔥 Trudny <span>Liczby od 8 do 12</span></button>
         </div>
         <p id="tables-title" class="tables-title">Trening wybranej tabliczki</p>
         <div id="tables" class="tables" role="group" aria-labelledby="tables-title"></div>
@@ -788,9 +788,9 @@
         const MAX_HEALTH = 5;
         const START_MESSAGE = 'Wpisz wynik i naciśnij Enter lub użyj przycisku ATAK.';
         const DIFFICULTIES = {
-            easy: { name: 'Łatwy', max: 5 },
-            medium: { name: 'Standardowy', max: 10 },
-            hard: { name: 'Trudny', max: 12 }
+            easy: { name: 'Łatwy', min: 1, max: 5 },
+            medium: { name: 'Standardowy', min: 5, max: 10 },
+            hard: { name: 'Trudny', min: 8, max: 12 }
         };
         const ENEMIES = [
             { name: 'Zombie Zwiadowca', hp: 30, art: byId('zombie-art') },
@@ -857,7 +857,7 @@
 
         const sound = new SoundEffects();
         const delay = (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds));
-        const randomInt = (max) => Math.floor(Math.random() * max) + 1;
+        const randomInt = (max, min = 1) => Math.floor(Math.random() * (max - min + 1)) + min;
 
         function getAnswer() {
             const value = ui.input.value.trim();
@@ -881,9 +881,9 @@
                 b = randomInt(10);
                 if (Math.random() < 0.5) [a, b] = [b, a];
             } else {
-                const { max } = DIFFICULTIES[mode];
-                a = randomInt(max);
-                b = randomInt(max);
+                const { min = 1, max } = DIFFICULTIES[mode];
+                a = randomInt(max, min);
+                b = randomInt(max, min);
             }
 
             question = { expression: `${a} × ${b}`, answer: a * b };
