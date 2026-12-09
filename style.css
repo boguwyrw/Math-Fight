@@ -61,7 +61,7 @@ button:disabled {
 }
 
 .game {
-    width: min(100%, 56rem);
+    width: min(100%, 72rem);
     display: grid;
     gap: 0.8rem;
 }
