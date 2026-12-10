@@ -156,6 +156,11 @@ button:disabled {
     align-items: center;
     gap: 0.5rem;
 }
+
+#open-settings {
+    margin-inline-end: clamp(0.35rem, 3vw, 2.5rem);
+}
+
 .brand-icon {
     display: grid;
     place-items: center;
