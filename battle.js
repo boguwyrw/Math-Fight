@@ -55,6 +55,7 @@ function getAnswer() {
 }
 
 function updateControls() {
+    if (!game) return;
     const locked = game.takingTurn || game.over;
     ui.input.readOnly = locked;
     ui.attack.disabled = locked || getAnswer() === null;
@@ -211,6 +212,7 @@ function finishGame(solution) {
 
 async function playTurn(event) {
     event.preventDefault();
+    if (!game) return;
     const answer = getAnswer();
     if (answer === null || game.takingTurn || game.over || ui.settings.open) return;
 
@@ -287,9 +289,11 @@ ui.settings.addEventListener('click', (event) => {
     const selected = option.dataset.mode;
     mode = Object.hasOwn(DIFFICULTIES, selected) ? selected : Number(selected);
     updateDifficulty();
+    ui.settings.close();
+    if (!game) return;
+
     showBanner(START_MESSAGE);
     generateQuestion();
-    ui.settings.close();
     ui.input.focus({ preventScroll: true });
 });
 ui.gameover.addEventListener('cancel', (event) => event.preventDefault());
@@ -339,4 +343,21 @@ if (isDivision) {
 }
 
 updateDifficulty();
-resetGame();
+
+const matchStart = byId('match-start');
+if (matchStart) {
+    byId('start-play').addEventListener('click', () => {
+        resetGame();
+        matchStart.hidden = true;
+        for (const element of ui.game.querySelectorAll('[data-match-content]')) {
+            element.hidden = false;
+        }
+        ui.question.focus({ preventScroll: true });
+    }, { once: true });
+
+    byId('start-ranked').addEventListener('click', () => {
+        byId('ranked-status').textContent = 'Strona w budowie';
+    });
+} else {
+    resetGame();
+}
