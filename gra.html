@@ -32,7 +32,9 @@
             <div class="actions">
                 <button id="sound" type="button" aria-label="Dźwięk" aria-pressed="true"><span id="sound-icon" aria-hidden="true">🔊</span></button>
                 <button id="open-settings" type="button" aria-haspopup="dialog"><span aria-hidden="true">⚙️</span> Poziom</button>
-                <button id="fullscreen" type="button" aria-pressed="false">Pełny ekran</button>
+                <button id="fullscreen" type="button" aria-label="Pełny ekran" title="Pełny ekran" aria-pressed="false">
+                    <span class="fullscreen-icon" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                </button>
             </div>
         </header>
         <p id="fullscreen-status" class="hint" role="status" hidden>
