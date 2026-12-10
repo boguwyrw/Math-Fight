@@ -23,7 +23,7 @@
                     <p id="difficulty" class="difficulty">Poziom: Standardowy (5–10)</p>
                 </div>
             </div>
-            <dl class="stats">
+            <dl class="stats" data-match-content hidden>
                 <div><dt>Fala</dt><dd id="wave" class="stat-wave">#1</dd></div>
                 <div><dt>Pokonani</dt><dd id="kills" class="stat-kills">0</dd></div>
                 <div><dt>Punkty</dt><dd id="score" class="stat-score">0</dd></div>
@@ -52,8 +52,15 @@
                 </svg>
                 <div class="ground"></div>
             </div>
-            <p id="banner" class="banner" role="status"></p>
-            <div class="fighters">
+            <div id="match-start" class="match-start">
+                <div class="match-actions" role="group" aria-label="Wybierz typ gry">
+                    <button id="start-play" type="button">Rozgrywka</button>
+                    <button id="start-ranked" type="button">Gra rankingowa</button>
+                    <p id="ranked-status" class="match-status" role="status"></p>
+                </div>
+            </div>
+            <p id="banner" class="banner" role="status" data-match-content hidden></p>
+            <div class="fighters" data-match-content hidden>
                 <div class="fighter">
                     <div class="fighter-info hero-info">
                         <span>Rycerz</span>
@@ -109,10 +116,10 @@
             </div>
         </main>
 
-        <section class="challenge panel" aria-labelledby="challenge-title">
+        <section class="challenge panel" aria-labelledby="challenge-title" data-match-content hidden>
             <div>
                 <h2 id="challenge-title" class="challenge-title">Zadanie bojowe</h2>
-                <p id="question" class="question" aria-live="polite" aria-atomic="true"></p>
+                <p id="question" class="question" tabindex="-1" aria-live="polite" aria-atomic="true"></p>
                 <p class="hint">Od trzeciego trafienia z rzędu zadajesz ciosy krytyczne.</p>
             </div>
             <form id="answer-form" class="answer-form">
