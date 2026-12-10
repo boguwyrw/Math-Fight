@@ -17,12 +17,23 @@
 [hidden] { display: none !important; }
 
 body {
-    display: grid;
-    place-items: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     min-height: 100vh;
     margin: 0;
     padding: clamp(0.5rem, 3vw, 2rem);
     background: radial-gradient(ellipse at 50% 0, #26354d, #0b0f19 75%);
+    .home, .game {
+        margin-block: auto;
+    }
+
+    .site-footer {
+        padding-top: 1rem;
+        color: var(--muted);
+        font-size: 0.8rem;
+        text-align: center;
+    }
 }
 
 h1, h2, p, dl, dd { margin: 0; }
