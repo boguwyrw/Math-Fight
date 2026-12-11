@@ -30,6 +30,7 @@ const ui = {
     settings: byId('settings'),
     tables: byId('tables'),
     gameover: byId('gameover'),
+    finalNick: byId('final-nick'),
     finalScore: byId('final-score'),
     finalKills: byId('final-kills'),
     finalStreak: byId('final-streak'),
@@ -42,6 +43,7 @@ const START_MESSAGE = 'Wpisz wynik i naciśnij Enter lub użyj przycisku ATAK.';
 
 let mode = 'medium';
 let isRankedMatch = false;
+let matchNickname = '';
 let question;
 let enemy;
 let game;
@@ -199,11 +201,28 @@ async function missEnemy(solution) {
 function finishGame(solution) {
     game.over = true;
     updateControls();
+
     ui.finalScore.textContent = game.score;
     ui.finalKills.textContent = game.kills;
     ui.finalStreak.textContent = `${game.bestCombo}×`;
     ui.finalAccuracy.textContent = `${Math.round(game.correct / game.attempts * 100)}%`;
     ui.finalCorrection.textContent = `Ostatnie działanie: ${solution}.`;
+    ui.finalCorrection.hidden = isRankedMatch;
+
+    if (ui.finalNick) {
+        ui.finalNick.parentElement.hidden = !isRankedMatch;
+        ui.finalNick.textContent = matchNickname;
+    }
+
+    for (const result of ui.gameover.querySelectorAll('[data-casual-result]')) {
+        result.hidden = isRankedMatch;
+    }
+
+    const gameoverIcon = ui.gameover.querySelector('.gameover-icon');
+    gameoverIcon.textContent = isRankedMatch ? 'Top 10' : '💀';
+    gameoverIcon.setAttribute('aria-hidden', String(!isRankedMatch));
+    byId('gameover-title').textContent = isRankedMatch ? 'Ranking' : 'Poległeś w walce!';
+
     ui.gameover.showModal();
     sound.play([
         [260, 'sawtooth', 0.25, 0, 220],
@@ -348,10 +367,11 @@ updateDifficulty();
 
 const matchStart = byId('match-start');
 
-function startMatch(ranked = false) {
+function startMatch(ranked = false, nickname = '') {
     if (game) return;
 
     isRankedMatch = ranked;
+    matchNickname = nickname;
     updateDifficulty();
     resetGame();
     matchStart.hidden = true;
