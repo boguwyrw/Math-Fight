@@ -354,10 +354,6 @@ if (matchStart) {
         }
         ui.question.focus({ preventScroll: true });
     }, { once: true });
-
-    byId('start-ranked').addEventListener('click', () => {
-        byId('ranked-status').textContent = 'Strona w budowie';
-    });
 } else {
     resetGame();
 }
