@@ -75,7 +75,8 @@ function updateDifficulty() {
         ui.difficulty.textContent = isDivision ? `Trening: Dzielenie przez ${mode}` : `Trening: Tabliczka ×${mode}`;
     } else {
         const { name, min, max } = DIFFICULTIES[mode];
-        ui.difficulty.textContent = `Poziom: ${name} (${min}–${max})`;
+        const rankedLabel = isRankedMatch ? ' Gra Rankingowa' : '';
+        ui.difficulty.textContent = `Poziom: ${name} (${min}–${max})${rankedLabel}`;
     }
 
     for (const button of ui.settings.querySelectorAll('[data-mode]')) {
@@ -351,6 +352,7 @@ function startMatch(ranked = false) {
     if (game) return;
 
     isRankedMatch = ranked;
+    updateDifficulty();
     resetGame();
     matchStart.hidden = true;
     for (const element of ui.game.querySelectorAll('[data-match-content]')) {
