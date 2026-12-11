@@ -33,5 +33,5 @@ rankedEntry.addEventListener('submit', (event) => {
         return;
     }
 
-    startMatch(true);
+        startMatch(true, rankedNick.value);
 });
