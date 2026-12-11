@@ -26,6 +26,10 @@ async function showTopTen(container, operation, difficulty) {
             status.textContent = 'Lista Top 10 jest jeszcze pusta.';
             return;
         }
+        else
+        {
+            status.remove();
+        }
 
         const list = document.createElement('ol');
         for (const { nick, score } of topTen) {
