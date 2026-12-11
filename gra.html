@@ -53,11 +53,25 @@
                 <div class="ground"></div>
             </div>
             <div id="match-start" class="match-start">
-                <div class="match-actions" role="group" aria-label="Wybierz typ gry">
-                    <button id="start-play" type="button">Rozgrywka</button>
-                    <button id="start-ranked" type="button">Gra rankingowa</button>
-                    <p id="ranked-status" class="match-status" role="status"></p>
-                </div>
+    <div id="match-actions" class="match-actions" role="group" aria-label="Wybierz typ gry">
+        <button id="start-play" type="button">Rozgrywka</button>
+        <button id="start-ranked" type="button">Gra rankingowa</button>
+    </div>
+
+    <form id="ranked-entry" class="match-actions ranked-entry" hidden>
+        <div>
+            <label for="ranked-nick">Podaj swój nick</label>
+            <p id="ranked-nick-hint" class="hint">1–12 znaków, bez spacji.</p>
+        </div>
+
+        <input id="ranked-nick" name="nick" type="text"
+               autocomplete="nickname" autocapitalize="none" spellcheck="false"
+               maxlength="12" pattern="\S{1,12}" required
+               aria-describedby="ranked-nick-hint">
+
+        <button id="ranked-submit" type="submit" disabled>Start</button>
+        <p id="ranked-status" class="match-status" role="status"></p>
+    </form>
             </div>
             <p id="banner" class="banner" role="status" data-match-content hidden></p>
             <div class="fighters" data-match-content hidden>
