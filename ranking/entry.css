@@ -1,1 +1,25 @@
+.ranked-entry {
+    text-align: center;
+}
 
+.ranked-entry label {
+    color: var(--gold);
+    font-weight: 800;
+    font-size: clamp(1.05rem, 3vw, 1.35rem);
+}
+
+.ranked-entry .hint {
+    margin-top: 0.3rem;
+}
+
+.ranked-entry input {
+    width: 100%;
+    min-width: 0;
+    min-height: 3rem;
+    border: 1px solid #52637a;
+    border-radius: 0.75rem;
+    background: var(--tile);
+    color: inherit;
+    padding: 0.5rem 0.75rem;
+    text-align: center;
+}
