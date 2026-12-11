@@ -40,7 +40,7 @@ const ui = {
 
 const START_MESSAGE = 'Wpisz wynik i naciśnij Enter lub użyj przycisku ATAK.';
 
-let mode = 'medium';
+let isRankedMatch = false;
 let question;
 let enemy;
 let game;
@@ -59,7 +59,7 @@ function updateControls() {
     const locked = game.takingTurn || game.over;
     ui.input.readOnly = locked;
     ui.attack.disabled = locked || getAnswer() === null;
-    ui.openSettings.disabled = locked;
+    ui.openSettings.disabled = locked || isRankedMatch;
 }
 
 function generateQuestion() {
@@ -284,7 +284,7 @@ ui.openSettings.addEventListener('click', () => {
 });
 ui.settings.addEventListener('click', (event) => {
     const option = event.target.closest('button[data-mode]');
-    if (!option) return;
+    if (!option || isRankedMatch) return;
 
     const selected = option.dataset.mode;
     mode = Object.hasOwn(DIFFICULTIES, selected) ? selected : Number(selected);
@@ -345,15 +345,21 @@ if (isDivision) {
 updateDifficulty();
 
 const matchStart = byId('match-start');
+
+function startMatch(ranked = false) {
+    if (game) return;
+
+    isRankedMatch = ranked;
+    resetGame();
+    matchStart.hidden = true;
+    for (const element of ui.game.querySelectorAll('[data-match-content]')) {
+        element.hidden = false;
+    }
+    ui.question.focus({ preventScroll: true });
+}
+
 if (matchStart) {
-    byId('start-play').addEventListener('click', () => {
-        resetGame();
-        matchStart.hidden = true;
-        for (const element of ui.game.querySelectorAll('[data-match-content]')) {
-            element.hidden = false;
-        }
-        ui.question.focus({ preventScroll: true });
-    }, { once: true });
+    byId('start-play').addEventListener('click', () => startMatch(), { once: true });
 } else {
     resetGame();
 }
