@@ -23,12 +23,8 @@ async function showTopTen(container, operation, difficulty) {
             .slice(0, 10);
 
         if (topTen.length === 0) {
-            status.textContent = 'Lista Top 10 jest jeszcze pusta.';
-            return;
-        }
-        else
-        {
             status.remove();
+            return;
         }
 
         const list = document.createElement('ol');
