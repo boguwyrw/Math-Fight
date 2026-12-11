@@ -22,7 +22,7 @@ async function showTopTen(container, operation, difficulty) {
             .sort((a, b) => b.score - a.score)
             .slice(0, 10);
 
-        if (topTen.length === 0) {
+        if (topTen.length != 0) {
             status.remove();
             return;
         }
