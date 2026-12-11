@@ -6,15 +6,21 @@ const rankedNick = document.getElementById('ranked-nick');
 const rankedSubmit = document.getElementById('ranked-submit');
 const rankedStatus = document.getElementById('ranked-status');
 
+function updateRankedSubmit() {
+    const valid = rankedNick.validity.valid;
+    rankedSubmit.disabled = !valid;
+    rankedSubmit.classList.toggle('attack-button', valid);
+}
+
 document.getElementById('start-ranked').addEventListener('click', () => {
     document.getElementById('match-actions').hidden = true;
     rankedEntry.hidden = false;
-    rankedSubmit.disabled = !rankedNick.validity.valid;
+    updateRankedSubmit();
     rankedNick.focus({ preventScroll: true });
 });
 
 rankedNick.addEventListener('input', () => {
-    rankedSubmit.disabled = !rankedNick.validity.valid;
+    updateRankedSubmit();
     rankedStatus.textContent = '';
 });
 
