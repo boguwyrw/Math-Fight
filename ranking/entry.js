@@ -26,7 +26,12 @@ rankedNick.addEventListener('input', () => {
 
 rankedEntry.addEventListener('submit', (event) => {
     event.preventDefault();
-    if (rankedNick.validity.valid) {
-        rankedStatus.textContent = 'Strona w budowie';
+    if (!rankedNick.validity.valid) return;
+
+    if (!Object.hasOwn(DIFFICULTIES, mode)) {
+        rankedStatus.textContent = 'Wybierz poziom Łatwy, Standardowy albo Trudny.';
+        return;
     }
+
+    startMatch(true);
 });
