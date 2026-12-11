@@ -10,7 +10,8 @@
     <script src="./characters.js" defer></script>
     <script src="./sound.js" defer></script>
     <script src="./questions.js" defer></script>
-    <script src="./battle.js?v=4" defer></script>
+    <script src="./ranking/leaderboard.js" defer></script>
+    <script src="./battle.js?v=5" defer></script>
     <link rel="stylesheet" href="./ranking/entry.css">
     <script src="./ranking/entry.js?v=2" defer></script>
 </head>
@@ -169,6 +170,7 @@
             <div data-casual-result><dt>Najlepsza seria</dt><dd id="final-streak" class="stat-combo"></dd></div>
             <div data-casual-result><dt>Celność odpowiedzi</dt><dd id="final-accuracy" class="stat-wave"></dd></div>
         </dl>
+        <div id="ranked-leaderboard" aria-live="polite" hidden></div>
         <button id="restart" class="dialog-action restart-button" type="button"><span aria-hidden="true">🔄</span> Zagraj ponownie</button>
     </dialog>
 
