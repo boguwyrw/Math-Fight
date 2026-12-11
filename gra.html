@@ -10,9 +10,9 @@
     <script src="./characters.js" defer></script>
     <script src="./sound.js" defer></script>
     <script src="./questions.js" defer></script>
-    <script src="./battle.js?v=2" defer></script>
+    <script src="./battle.js?v=4" defer></script>
     <link rel="stylesheet" href="./ranking/entry.css">
-<script src="./ranking/entry.js" defer></script>
+    <script src="./ranking/entry.js?v=2" defer></script>
 </head>
 <body>
     <noscript>Włącz JavaScript w przeglądarce, aby zagrać.</noscript>
@@ -163,10 +163,11 @@
         <h2 id="gameover-title">Poległeś w walce!</h2>
         <p id="final-correction" class="dialog-copy"></p>
         <dl class="results">
+            <div hidden><dt>Nick</dt><dd id="final-nick"></dd></div>
             <div><dt>Zdobyte punkty</dt><dd id="final-score" class="stat-score"></dd></div>
-            <div><dt>Pokonane potwory</dt><dd id="final-kills" class="stat-kills"></dd></div>
-            <div><dt>Najlepsza seria</dt><dd id="final-streak" class="stat-combo"></dd></div>
-            <div><dt>Celność odpowiedzi</dt><dd id="final-accuracy" class="stat-wave"></dd></div>
+            <div data-casual-result><dt>Pokonane potwory</dt><dd id="final-kills" class="stat-kills"></dd></div>
+            <div data-casual-result><dt>Najlepsza seria</dt><dd id="final-streak" class="stat-combo"></dd></div>
+            <div data-casual-result><dt>Celność odpowiedzi</dt><dd id="final-accuracy" class="stat-wave"></dd></div>
         </dl>
         <button id="restart" class="dialog-action restart-button" type="button"><span aria-hidden="true">🔄</span> Zagraj ponownie</button>
     </dialog>
