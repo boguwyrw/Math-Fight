@@ -40,6 +40,7 @@ const ui = {
 
 const START_MESSAGE = 'Wpisz wynik i naciśnij Enter lub użyj przycisku ATAK.';
 
+let mode = 'medium';
 let isRankedMatch = false;
 let question;
 let enemy;
