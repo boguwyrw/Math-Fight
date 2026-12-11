@@ -223,6 +223,13 @@ function finishGame(solution) {
     gameoverIcon.setAttribute('aria-hidden', String(!isRankedMatch));
     byId('gameover-title').textContent = isRankedMatch ? 'Ranking' : 'Poległeś w walce!';
 
+    const leaderboard = byId('ranked-leaderboard');
+    if (isRankedMatch && leaderboard && typeof showTopTen === 'function') {
+        leaderboard.hidden = false;
+        const operation = isDivision ? 'dzielenie' : 'mnozenie';
+        showTopTen(leaderboard, operation, mode);
+    }
+    
     ui.gameover.showModal();
     sound.play([
         [260, 'sawtooth', 0.25, 0, 220],
