@@ -227,8 +227,9 @@ function finishGame(solution) {
     if (isRankedMatch && leaderboard && typeof showTopTen === 'function') {
         leaderboard.hidden = false;
         const operation = isDivision ? 'dzielenie' : 'mnozenie';
-        showTopTen(leaderboard, operation, mode);
-    }
+        submitScore(operation, mode, matchNickname, game.score)
+            .then(() => showTopTen(leaderboard, operation, mode));
+        }
     
     ui.gameover.showModal();
     sound.play([
