@@ -1,5 +1,19 @@
 'use strict';
 
+const RANKING_API = 'https://math-heroes.boguwyrw.workers.dev';
+
+async function submitScore(operation, difficulty, nick, score) {
+    try {
+        await fetch(RANKING_API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ operation, difficulty, nick, score })
+        });
+    } catch {
+        // brak zapisu nie może blokować końca gry
+    }
+}
+
 async function showTopTen(container, operation, difficulty) {
     const status = document.createElement('p');
     status.className = 'dialog-copy';
