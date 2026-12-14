@@ -21,7 +21,7 @@ async function showTopTen(container, operation, difficulty) {
     container.replaceChildren(status);
 
     try {
-        const response = await fetch('./ranking/ranking.json', { cache: 'no-cache' });
+        const response = await fetch(RANKING_API, { cache: 'no-cache' });
         if (!response.ok) throw new Error('Błąd odczytu rankingu');
 
         const ranking = await response.json();
