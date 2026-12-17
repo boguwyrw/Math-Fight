@@ -472,10 +472,11 @@ function finishGame(solution) {
             mode,
             matchNickname,
             game.score
-        ).then(() => showTopTen(
+        ).then(response => showTopTen(
             leaderboard,
             operation,
-            mode
+            mode,
+            response
         ));
     }
 
