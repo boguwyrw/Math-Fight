@@ -1,3 +1,8 @@
+---
+layout: null
+---
+{% assign version = site.time | date: '%s' %}
+
 <!doctype html>
 <html lang="pl">
 <head>
@@ -6,21 +11,21 @@
     <meta name="description" content="Ćwicz mnożenie i dzielenie w turowej grze z rycerzem, zombie i szkieletami.">
     <meta name="theme-color" content="#0b0f19">
     <title>Mnożenie vs Nieumarli | Math Heroes</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="./characters.js?v=2" defer></script>
-    <script src="./sound.js" defer></script>
-    <script src="./questions.js" defer></script>
-    <script src="./ranking/leaderboard.js" defer></script>
-    <script src="./battle.js?v=6" defer></script>
-    <link rel="stylesheet" href="./ranking/entry.css">
-    <script src="./ranking/entry.js?v=2" defer></script>
+    <link rel="stylesheet" href="./style.css?v={{ version }}">
+    <script src="./characters.js?v={{ version }}" defer></script>
+    <script src="./sound.js?v={{ version }}" defer></script>
+    <script src="./questions.js?v={{ version }}" defer></script>
+    <script src="./ranking/leaderboard.js?v={{ version }}" defer></script>
+    <script src="./battle.js?v={{ version }}" defer></script>
+    <link rel="stylesheet" href="./ranking/entry.css?v={{ version }}">
+    <script src="./ranking/entry.js?v={{ version }}" defer></script>
 </head>
 <body>
     <noscript>Włącz JavaScript w przeglądarce, aby zagrać.</noscript>
     <div id="game" class="game">
         <header class="hud panel">
             <div class="brand">
-                <a class="brand-icon game-home" href="./index.html" aria-label="Wróć do menu Math Heroes" title="Wróć do menu"><span aria-hidden="true">⌂</span></a>
+                <a class="brand-icon game-home" href="./index.html?v={{ version }}" aria-label="Wróć do menu Math Heroes" title="Wróć do menu"><span aria-hidden="true">⌂</span></a>
                 <div>
                     <h1 id="game-title">Mnożenie vs Nieumarli</h1>
                     <p id="difficulty" class="difficulty">Poziom: Standardowy (5–10)</p>
