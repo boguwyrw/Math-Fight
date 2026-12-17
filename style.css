@@ -405,7 +405,7 @@ button:disabled {
     width: 100%;
     height: 100%;
 }
-.sprite svg {
+.sprite img, .sprite svg {
     position: relative;
     display: block;
     width: 100%;
@@ -436,7 +436,7 @@ button:disabled {
     pointer-events: none;
     animation: swoosh 0.45s ease-out both;
 }
-.effect svg { filter: none; }
+.effect img, .effect svg { filter: none; }
 .popup {
     position: absolute;
     z-index: 5;
