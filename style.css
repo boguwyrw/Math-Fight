@@ -724,17 +724,6 @@ noscript {
     border-color: var(--gold);
 }
 
-#new-nick-input {
-    width: 100%;
-    min-width: 0;
-    padding: 0.75rem;
-    border: 1px solid #52637a;
-    border-radius: 0.75rem;
-    background: var(--tile);
-    color: inherit;
-    text-align: center;
-}
-
 .fullscreen-icon > :nth-child(2) { --corner-angle: 90deg; }
 .fullscreen-icon > :nth-child(3) { --corner-angle: 270deg; }
 .fullscreen-icon > :nth-child(4) { --corner-angle: 180deg; }
