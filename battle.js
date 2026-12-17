@@ -40,6 +40,14 @@ const ui = {
     restart: byId('restart')
 };
 
+
+function applyStaticArt() {
+    ui.heroArt.src = HERO_ART;
+    ui.slash.querySelector('img').src = EFFECT_ART.slash;
+    ui.miss.querySelector('img').src = EFFECT_ART.miss;
+}
+applyStaticArt();
+
 const START_MESSAGE = 'Wpisz wynik i naciśnij Enter lub użyj przycisku ATAK.';
 
 let mode = 'medium';
@@ -94,7 +102,7 @@ function spawnEnemy() {
     enemy = { name: type.name, maxHp, hp: maxHp, isBoss };
     ui.enemyName.textContent = enemy.name;
     ui.enemyName.classList.toggle('boss', isBoss);
-    ui.enemyArt.replaceChildren(byId(type.artId).content.cloneNode(true));
+    ui.enemyArt.src = type.art;
     ui.enemySprite.classList.remove('defeated');
     updateEnemyHealth();
 }
