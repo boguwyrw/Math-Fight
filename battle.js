@@ -15,6 +15,7 @@ const ui = {
     banner: byId('banner'),
     heroHealth: byId('hero-health'),
     heroSprite: byId('hero-sprite'),
+    heroArt: byId('hero-art'),
     enemyName: byId('enemy-name'),
     enemyHpText: byId('enemy-hp-text'),
     enemyHpBar: byId('enemy-hp-bar'),
