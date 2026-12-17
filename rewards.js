@@ -13,6 +13,82 @@ function createRewards(pairs, changeAppearance, updateHud) {
     let match;
     let selected = null;
 
+    let linked = false;
+    let saving = false;
+    
+    // Przywracanie postępów gracza
+    
+    function applyProgress(progress) {
+    
+        match.score = progress.points;
+    
+        owned.clear();
+    
+        for (const pair of pairs.slice(0, progress.reward_level)) {
+            owned.add(pair);
+        }
+    }
+    
+    // Zakup nagrody z zapisem w Cloudflare
+    
+    async function buySaved(pair) {
+    
+        const currentMatch = match;
+        const level = pairs.indexOf(pair) + 1;
+    
+        saving = true;
+    
+        renderDialog();
+    
+        balance.textContent = 'Zapisuję zakup…';
+    
+        let progress;
+        let message = '';
+    
+        try {
+    
+            progress = await PlayerProgress.buy(level);
+    
+        } catch (error) {
+    
+            message = error.message;
+    
+            // Ponowne pobranie salda bez powtarzania zakupu
+    
+            if (error.status !== 401 && match === currentMatch) {
+    
+                try {
+    
+                    progress = await PlayerProgress.load();
+    
+                } catch (readError) {
+    
+                    message = readError.message;
+                }
+            }
+        }
+    
+        if (match !== currentMatch) return;
+    
+        saving = false;
+    
+        if (progress) {
+            applyProgress(progress);
+        }
+    
+        updateHud();
+    
+        if (progress && owned.has(pair)) {
+    
+            balance.textContent =
+                `Kupiono parę. Pozostało ${match.score} pkt.`;
+    
+        } else {
+    
+            balance.textContent = message;
+        }
+    }
+    
     // Sprawdzenie dostępności nagród
     function canUse() {
         return match && !match.takingTurn && !match.over;
