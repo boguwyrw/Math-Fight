@@ -566,6 +566,48 @@ async function playTurn(event) {
 
 async function resetGame() {
 
+    let progress = null;
+
+    if (!isRankedMatch) {
+
+        const buttons = [
+            byId('start-play'),
+            byId('start-ranked'),
+            ui.restart,
+            ui.openSettings
+        ].filter(Boolean);
+
+        const status = ui.gameover.open
+            ? ui.finalCorrection
+            : document.querySelector('.match-status');
+
+        buttons.forEach(button => button.disabled = true);
+
+        if (status) {
+            status.textContent = 'Wczytuję postępy…';
+        }
+
+        try {
+
+            progress = await loadProgress();
+
+            if (status) status.textContent = '';
+
+        } catch (error) {
+
+            if (status) {
+                status.textContent =
+                    'Nie udało się wczytać postępów. Spróbuj ponownie.';
+            }
+
+            return false;
+
+        } finally {
+
+            buttons.forEach(button => button.disabled = false);
+        }
+    }
+    
     game = {
         hp: MAX_HEALTH,
         wave: 1,
