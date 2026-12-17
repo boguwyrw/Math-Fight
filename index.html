@@ -17,7 +17,15 @@ layout: null
     <main class="home panel">
         <span class="home-emblem" aria-hidden="true">⚔️</span>
         <h1>Math Heroes</h1>   
-        <nav class="home-modes" aria-label="Wybierz działanie">
+        <button type="button" id="btn-no-nick">Nie mam Nicka</button>
+
+        <form id="no-nick-form" hidden>
+            <label for="new-nick-input">Wpisz swój nick:</label>
+            <input type="text" id="new-nick-input" name="nick" maxlength="16" required>
+            <button type="submit" id="btn-start">Start</button>
+        </form>
+
+        <nav class="home-modes" aria-label="Wybierz działanie" hidden>
             <a class="home-mode" href="./gra.html?tryb=mnozenie&amp;v={{ version }}">
                 <span class="home-symbol" aria-hidden="true">×</span>
                 <span>Mnożenie</span>
