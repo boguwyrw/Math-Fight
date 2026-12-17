@@ -48,6 +48,14 @@ function applyStaticArt() {
 }
 applyStaticArt();
 
+const enemyImages = new Map();
+
+for (const { art } of [...ENEMIES, BOSS]) {
+    const img = ui.enemyArt.cloneNode(false);
+    img.src = art;
+    enemyImages.set(art, img);
+}
+
 const START_MESSAGE = 'Wpisz wynik i naciśnij Enter lub użyj przycisku ATAK.';
 
 let mode = 'medium';
@@ -102,7 +110,14 @@ function spawnEnemy() {
     enemy = { name: type.name, maxHp, hp: maxHp, isBoss };
     ui.enemyName.textContent = enemy.name;
     ui.enemyName.classList.toggle('boss', isBoss);
-    ui.enemyArt.src = type.art;
+    
+    const nextArt = enemyImages.get(type.art);
+
+    if (ui.enemyArt !== nextArt) {
+        ui.enemyArt.replaceWith(nextArt);
+        ui.enemyArt = nextArt;
+    }
+    
     ui.enemySprite.classList.remove('defeated');
     updateEnemyHealth();
 }
