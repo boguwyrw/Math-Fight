@@ -663,11 +663,57 @@ noscript {
     transform: rotate(calc(var(--corner-angle, 0deg) + var(--fullscreen-angle, 0deg)));
 }
 
-#btn-no-nick, #no-nick-form {
+#nick-choices, #no-nick-form {
     display: grid;
     gap: 0.75rem;
     width: min(100%, 20rem);
     margin: clamp(1.5rem, 5vw, 2.5rem) auto 0;
+}
+
+#nick-choices button, #btn-start {
+    min-height: 3.5rem;
+    align-items: center;
+    font-size: 1.15rem;
+    color: var(--gold);
+    border-color: var(--gold);
+}
+
+#no-nick-form input {
+    width: 100%;
+    min-width: 0;
+    padding: 0.75rem;
+    border: 1px solid #52637a;
+    border-radius: 0.75rem;
+    background: var(--tile);
+    color: inherit;
+    text-align: center;
+}
+
+#pin-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+#pin-fields legend {
+    margin: 0 auto 0.5rem;
+}
+
+#pin-fields input {
+    font-size: 1.25rem;
+    letter-spacing: 0.2em;
+}
+
+#nick-error {
+    color: #fca5a5;
+}
+
+#nick-error:empty {
+    display: none;
 }
 
 #btn-no-nick, #btn-start {
