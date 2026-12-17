@@ -10,150 +10,591 @@ layout: null
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Ćwicz mnożenie i dzielenie w turowej grze z rycerzem, zombie i szkieletami.">
     <meta name="theme-color" content="#0b0f19">
+
     <title>Mnożenie vs Nieumarli | Math Heroes</title>
+
+    <!-- Style -->
     <link rel="stylesheet" href="./style.css?v={{ version }}">
+    <link rel="stylesheet" href="./rewards.css?v={{ version }}">
+    <link rel="stylesheet" href="./ranking/entry.css?v={{ version }}">
+
+    <!-- Skrypty -->
     <script src="./characters.js?v={{ version }}" defer></script>
     <script src="./sound.js?v={{ version }}" defer></script>
     <script src="./questions.js?v={{ version }}" defer></script>
     <script src="./ranking/leaderboard.js?v={{ version }}" defer></script>
+    <script src="./rewards.js?v={{ version }}" defer></script>
     <script src="./battle.js?v={{ version }}" defer></script>
-    <link rel="stylesheet" href="./ranking/entry.css?v={{ version }}">
     <script src="./ranking/entry.js?v={{ version }}" defer></script>
 </head>
+
 <body>
-    <noscript>Włącz JavaScript w przeglądarce, aby zagrać.</noscript>
+
+    <noscript>
+        Włącz JavaScript w przeglądarce, aby zagrać.
+    </noscript>
+
     <div id="game" class="game">
+
+        <!-- Górny panel gry -->
+
         <header class="hud panel">
+
             <div class="brand">
-                <a class="brand-icon game-home" href="./index.html?v={{ version }}" aria-label="Wróć do menu Math Heroes" title="Wróć do menu"><span aria-hidden="true">⌂</span></a>
+
+                <a class="brand-icon game-home"
+                   href="./index.html?v={{ version }}"
+                   aria-label="Wróć do menu Math Heroes"
+                   title="Wróć do menu">
+                    <span aria-hidden="true">⌂</span>
+                </a>
+
                 <div>
-                    <h1 id="game-title">Mnożenie vs Nieumarli</h1>
-                    <p id="difficulty" class="difficulty">Poziom: Standardowy (5–10)</p>
+                    <h1 id="game-title">
+                        Mnożenie vs Nieumarli
+                    </h1>
+
+                    <p id="difficulty" class="difficulty">
+                        Poziom: Standardowy (5–10)
+                    </p>
                 </div>
+
             </div>
-            <dl class="stats" data-match-content hidden>
-                <div><dt>Fala</dt><dd id="wave" class="stat-wave">#1</dd></div>
-                <div><dt>Pokonani</dt><dd id="kills" class="stat-kills">0</dd></div>
-                <div><dt>Punkty</dt><dd id="score" class="stat-score">0</dd></div>
-                <div id="combo-box"><dt>Seria</dt><dd id="combo" class="stat-combo">0×</dd></div>
-            </dl>
-            <div class="actions">
-                <button id="open-settings" type="button" aria-haspopup="dialog"><span aria-hidden="true">⚙️</span> Poziom</button>
-                <button id="sound" type="button" aria-label="Dźwięk" aria-pressed="true"><span id="sound-icon" aria-hidden="true">🔊</span></button>
-                <button id="fullscreen" type="button" aria-label="Pełny ekran" title="Pełny ekran" aria-pressed="false">
-                    <span class="fullscreen-icon" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+
+            <!-- Statystyki i skrzynia nagród -->
+
+            <div class="stats-bar" data-match-content hidden>
+
+                <!-- Przycisk nagród -->
+
+                <button id="reward"
+                        type="button"
+                        title="Nagrody"
+                        aria-label="Nagrody"
+                        aria-controls="rewards"
+                        aria-haspopup="dialog"
+                        hidden>
+
+                    <svg viewBox="0 0 48 48"
+                         width="36"
+                         height="36"
+                         aria-hidden="true">
+
+                        <path fill="#9a401d"
+                              stroke="#ffbf34"
+                              stroke-width="3"
+                              d="M5 22v-3Q5 10 14 10h20q9 0 9 9v3ZM6 27h36v12H6Z"/>
+
+                        <path fill="#ffce54"
+                              d="M10 10h5v30h-5zm23 0h5v30h-5z"/>
+
+                        <path fill="#ffdf77"
+                              stroke="#602d17"
+                              stroke-width="2"
+                              d="M17 20h14v10l-7 4-7-4z"/>
+
+                        <path fill="#126076"
+                              d="m24 22 4 4-4 5-4-5z"/>
+
+                        <path fill="#fff5aa"
+                              d="m38 0 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+
+                    </svg>
+
                 </button>
+
+                <!-- Powiadomienie o dostępnym prezencie -->
+
+                <span id="gift-notice" role="status"></span>
+
+                <!-- Statystyki rozgrywki -->
+
+                <dl class="stats">
+
+                    <div>
+                        <dt>Fala</dt>
+                        <dd id="wave" class="stat-wave">#1</dd>
+                    </div>
+
+                    <div>
+                        <dt>Pokonani</dt>
+                        <dd id="kills" class="stat-kills">0</dd>
+                    </div>
+
+                    <div>
+                        <dt>Punkty</dt>
+                        <dd id="score" class="stat-score">0</dd>
+                    </div>
+
+                    <div id="combo-box">
+                        <dt>Seria</dt>
+                        <dd id="combo" class="stat-combo">0×</dd>
+                    </div>
+
+                </dl>
+
             </div>
+
+            <!-- Przyciski sterowania -->
+
+            <div class="actions">
+
+                <button id="open-settings"
+                        type="button"
+                        aria-haspopup="dialog">
+                    <span aria-hidden="true">⚙️</span>
+                    Poziom
+                </button>
+
+                <button id="sound"
+                        type="button"
+                        aria-label="Dźwięk"
+                        aria-pressed="true">
+                    <span id="sound-icon" aria-hidden="true">🔊</span>
+                </button>
+
+                <button id="fullscreen"
+                        type="button"
+                        aria-label="Pełny ekran"
+                        title="Pełny ekran"
+                        aria-pressed="false">
+
+                    <span class="fullscreen-icon" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+
+                </button>
+
+            </div>
+
         </header>
-        <p id="fullscreen-status" class="hint" role="status" hidden>
+
+        <p id="fullscreen-status"
+           class="hint"
+           role="status"
+           hidden>
             Tryb pełnoekranowy jest niedostępny w tej przeglądarce.
         </p>
 
+        <!-- Arena walki -->
+
         <main class="arena" aria-label="Arena walki">
+
+            <!-- Tło areny -->
+
             <div class="scenery" aria-hidden="true">
+
                 <div id="stars" class="stars"></div>
+
                 <div class="moon"></div>
-                <svg class="silhouette" viewBox="0 0 800 150" preserveAspectRatio="none">
-                    <path d="M0 150V95Q140 45 290 90T580 80T800 95V150Z" fill="#0f172a"/>
-                    <path d="M35 110V55H45V65H55V55H65V65H75V55H85V110Z M50 55L60 30L70 55Z" fill="#0b1120"/>
-                    <path d="M640 100V72M630 82H650M710 105V80M702 88H718M560 105V60L545 45M560 72L575 55" stroke="#0b1120" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+                <svg class="silhouette"
+                     viewBox="0 0 800 150"
+                     preserveAspectRatio="none">
+
+                    <path d="M0 150V95Q140 45 290 90T580 80T800 95V150Z"
+                          fill="#0f172a"/>
+
+                    <path d="M35 110V55H45V65H55V55H65V65H75V55H85V110Z M50 55L60 30L70 55Z"
+                          fill="#0b1120"/>
+
+                    <path d="M640 100V72M630 82H650M710 105V80M702 88H718M560 105V60L545 45M560 72L575 55"
+                          stroke="#0b1120"
+                          stroke-width="4"
+                          stroke-linecap="round"
+                          fill="none"/>
+
                 </svg>
+
                 <div class="ground"></div>
+
             </div>
+
+            <!-- Wybór rodzaju gry -->
+
             <div id="match-start" class="match-start">
-    <div id="match-actions" class="match-actions" role="group" aria-label="Wybierz typ gry">
-        <button id="start-play" type="button">Rozgrywka</button>
-        <button id="start-ranked" type="button">Gra rankingowa</button>
-    </div>
 
-    <form id="ranked-entry" class="match-actions ranked-entry" hidden>
-        <div>
-            <label for="ranked-nick">Podaj swój nick</label>
-            <p id="ranked-nick-hint" class="hint">1–12 znaków, bez spacji.</p>
-        </div>
+                <div id="match-actions"
+                     class="match-actions"
+                     role="group"
+                     aria-label="Wybierz typ gry">
 
-        <input id="ranked-nick" name="nick" type="text"
-               autocomplete="nickname" autocapitalize="none" spellcheck="false"
-               maxlength="12" pattern="\S{1,12}" required
-               aria-describedby="ranked-nick-hint">
+                    <button id="start-play" type="button">
+                        Rozgrywka
+                    </button>
 
-        <button id="ranked-submit" type="submit" disabled>Start</button>
-        <p id="ranked-status" class="match-status" role="status"></p>
-    </form>
-            </div>
-            <p id="banner" class="banner" role="status" data-match-content hidden></p>
-            <div class="fighters" data-match-content hidden>
-                <div class="fighter">
-                    <div class="fighter-info hero-info">
-                        <span>Rycerz</span>
-                        <span id="hero-health" class="hearts" role="img" aria-label="Życie rycerza: 5 z 5">♥♥♥♥♥</span>
-                    </div>
-                    <div id="hero-sprite" class="sprite hero-sprite" aria-hidden="true">
-                        <img id="hero-art" alt="">
-                    </div>
+                    <button id="start-ranked" type="button">
+                        Gra rankingowa
+                    </button>
+
                 </div>
-                <div class="fighter">
-                    <div class="fighter-info enemy-info">
-                        <div class="enemy-label">
-                            <span id="enemy-name"></span>
-                            <span id="enemy-hp-text"></span>
-                        </div>
-                        <div class="hp-track" aria-hidden="true"><div id="enemy-hp-bar" class="hp-fill"></div></div>
+
+                <!-- Formularz gry rankingowej -->
+
+                <form id="ranked-entry"
+                      class="match-actions ranked-entry"
+                      hidden>
+
+                    <div>
+
+                        <label for="ranked-nick">
+                            Podaj swój nick
+                        </label>
+
+                        <p id="ranked-nick-hint" class="hint">
+                            1–12 znaków, bez spacji.
+                        </p>
+
                     </div>
-                    <div id="enemy-sprite" class="sprite enemy-sprite" aria-hidden="true">
+
+                    <input id="ranked-nick"
+                           name="nick"
+                           type="text"
+                           autocomplete="nickname"
+                           autocapitalize="none"
+                           spellcheck="false"
+                           maxlength="12"
+                           pattern="\S{1,12}"
+                           required
+                           aria-describedby="ranked-nick-hint">
+
+                    <button id="ranked-submit"
+                            type="submit"
+                            disabled>
+                        Start
+                    </button>
+
+                    <p id="ranked-status"
+                       class="match-status"
+                       role="status">
+                    </p>
+
+                </form>
+
+            </div>
+
+            <!-- Komunikaty podczas walki -->
+
+            <p id="banner"
+               class="banner"
+               role="status"
+               data-match-content
+               hidden>
+            </p>
+
+            <!-- Postacie -->
+
+            <div class="fighters" data-match-content hidden>
+
+                <!-- Bohater -->
+
+                <div class="fighter">
+
+                    <div class="fighter-info hero-info">
+
+                        <span id="hero-name">Rycerz</span>
+
+                        <span id="hero-health"
+                              class="hearts"
+                              role="img"
+                              aria-label="Życie rycerza: 5 z 5">
+                            ♥♥♥♥♥
+                        </span>
+
+                    </div>
+
+                    <div id="hero-sprite"
+                         class="sprite hero-sprite"
+                         aria-hidden="true">
+
+                        <img id="hero-art" alt="">
+
+                    </div>
+
+                </div>
+
+                <!-- Przeciwnik -->
+
+                <div class="fighter">
+
+                    <div class="fighter-info enemy-info">
+
+                        <div class="enemy-label">
+
+                            <span id="enemy-name"></span>
+
+                            <span id="enemy-hp-text"></span>
+
+                        </div>
+
+                        <div class="hp-track" aria-hidden="true">
+
+                            <div id="enemy-hp-bar"
+                                 class="hp-fill">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div id="enemy-sprite"
+                         class="sprite enemy-sprite"
+                         aria-hidden="true">
+
                         <img id="enemy-art" alt="">
+
+                        <!-- Efekt trafienia -->
+
                         <div id="slash" class="effect" hidden>
                             <img alt="">
                         </div>
+
+                        <!-- Efekt pudła -->
+
                         <div id="miss" class="effect" hidden>
                             <img alt="">
                         </div>
+
                     </div>
+
                 </div>
+
             </div>
+
         </main>
 
-        <section class="challenge panel" aria-labelledby="challenge-title" data-match-content hidden>
+        <!-- Zadanie matematyczne -->
+
+        <section class="challenge panel"
+                 aria-labelledby="challenge-title"
+                 data-match-content
+                 hidden>
+
             <div>
-                <h2 id="challenge-title" class="challenge-title">Zadanie bojowe</h2>
-                <p id="question" class="question" tabindex="-1" aria-live="polite" aria-atomic="true"></p>
-                <p class="hint">Od trzeciego trafienia z rzędu zadajesz ciosy krytyczne.</p>
+
+                <h2 id="challenge-title" class="challenge-title">
+                    Zadanie bojowe
+                </h2>
+
+                <p id="question"
+                   class="question"
+                   tabindex="-1"
+                   aria-live="polite"
+                   aria-atomic="true">
+                </p>
+
+                <p class="hint">
+                    Od trzeciego trafienia z rzędu zadajesz ciosy krytyczne.
+                </p>
+
             </div>
+
             <form id="answer-form" class="answer-form">
-                <input id="answer-input" type="text" inputmode="numeric" autocomplete="off" placeholder="Wynik" aria-label="Wynik działania" aria-describedby="question" disabled>
-                <button id="attack" class="attack-button" type="submit" disabled><span aria-hidden="true">⚔️</span> ATAK</button>
+
+                <input id="answer-input"
+                       type="text"
+                       inputmode="numeric"
+                       autocomplete="off"
+                       placeholder="Wynik"
+                       aria-label="Wynik działania"
+                       aria-describedby="question"
+                       disabled>
+
+                <button id="attack"
+                        class="attack-button"
+                        type="submit"
+                        disabled>
+
+                    <span aria-hidden="true">⚔️</span>
+                    ATAK
+
+                </button>
+
             </form>
+
         </section>
+
     </div>
 
-    <dialog id="settings" aria-labelledby="settings-title">
-        <h2 id="settings-title">Poziom trudności</h2>
-        <p id="range-description" class="dialog-copy">Wybierz zakres liczb do mnożenia.</p>
+    <!-- OKNO NAGRÓD -->
+
+    <dialog id="rewards"
+            aria-labelledby="gift-title"
+            aria-describedby="gift-info">
+
+        <header class="gift-heading">
+
+            <form method="dialog">
+
+                <button class="gift-close"
+                        aria-label="Zamknij"
+                        autofocus>
+                    ×
+                </button>
+
+            </form>
+
+            <h2 id="gift-title">
+                Pakiet świąteczny
+            </h2>
+
+            <p id="gift-balance" role="status"></p>
+
+        </header>
+
+        <!-- Pary postaci generowane przez rewards.js -->
+
+        <div id="gift-pairs"></div>
+
+        <!-- Powrót do podstawowych postaci -->
+
+        <button id="gift-basic"
+                type="button"
+                hidden>
+            Wróć do pakietu podstawowego
+        </button>
+
+        <p id="gift-info">
+            Kupuj pary po kolei.
+            Do końca tej rozgrywki możesz bezpłatnie
+            zmieniać kupione postacie.
+        </p>
+
+    </dialog>
+
+    <!-- Ustawienia poziomu trudności -->
+
+    <dialog id="settings"
+            aria-labelledby="settings-title">
+
+        <h2 id="settings-title">
+            Poziom trudności
+        </h2>
+
+        <p id="range-description" class="dialog-copy">
+            Wybierz zakres liczb do mnożenia.
+        </p>
+
         <div class="modes">
-            <button type="button" data-mode="easy" aria-pressed="false">🛡️ Łatwy <span>Liczby od 1 do 5</span></button>
-            <button type="button" data-mode="medium" aria-pressed="true">⚔️ Standardowy <span>Liczby od 5 do 10</span></button>
-            <button type="button" data-mode="hard" aria-pressed="false">🔥 Trudny <span>Liczby od 8 do 12</span></button>
+
+            <button type="button"
+                    data-mode="easy"
+                    aria-pressed="false">
+
+                🛡️ Łatwy
+                <span>Liczby od 1 do 5</span>
+
+            </button>
+
+            <button type="button"
+                    data-mode="medium"
+                    aria-pressed="true">
+
+                ⚔️ Standardowy
+                <span>Liczby od 5 do 10</span>
+
+            </button>
+
+            <button type="button"
+                    data-mode="hard"
+                    aria-pressed="false">
+
+                🔥 Trudny
+                <span>Liczby od 8 do 12</span>
+
+            </button>
+
         </div>
-        <p id="tables-title" class="tables-title">Trening wybranej tabliczki</p>
-        <div id="tables" class="tables" role="group" aria-labelledby="tables-title"></div>
-        <form method="dialog"><button class="dialog-action" type="submit">Wróć do walki</button></form>
+
+        <p id="tables-title" class="tables-title">
+            Trening wybranej tabliczki
+        </p>
+
+        <div id="tables"
+             class="tables"
+             role="group"
+             aria-labelledby="tables-title">
+        </div>
+
+        <form method="dialog">
+
+            <button class="dialog-action" type="submit">
+                Wróć do walki
+            </button>
+
+        </form>
+
     </dialog>
 
-    <dialog id="gameover" class="gameover" aria-labelledby="gameover-title">
-        <div class="gameover-icon" aria-hidden="true">💀</div>
-        <h2 id="gameover-title">Poległeś w walce!</h2>
-        <p id="final-correction" class="dialog-copy"></p>
+    <!-- Zakończenie gry -->
+
+    <dialog id="gameover"
+            class="gameover"
+            aria-labelledby="gameover-title">
+
+        <div class="gameover-icon" aria-hidden="true">
+            💀
+        </div>
+
+        <h2 id="gameover-title">
+            Poległeś w walce!
+        </h2>
+
+        <p id="final-correction"
+           class="dialog-copy">
+        </p>
+
         <dl class="results">
-            <div hidden><dt>Nick</dt><dd id="final-nick"></dd></div>
-            <div><dt>Zdobyte punkty</dt><dd id="final-score" class="stat-score"></dd></div>
-            <div data-casual-result><dt>Pokonane potwory</dt><dd id="final-kills" class="stat-kills"></dd></div>
-            <div data-casual-result><dt>Najlepsza seria</dt><dd id="final-streak" class="stat-combo"></dd></div>
-            <div data-casual-result><dt>Celność odpowiedzi</dt><dd id="final-accuracy" class="stat-wave"></dd></div>
+
+            <div hidden>
+                <dt>Nick</dt>
+                <dd id="final-nick"></dd>
+            </div>
+
+            <div>
+                <dt>Zdobyte punkty</dt>
+                <dd id="final-score" class="stat-score"></dd>
+            </div>
+
+            <div data-casual-result>
+                <dt>Pokonane potwory</dt>
+                <dd id="final-kills" class="stat-kills"></dd>
+            </div>
+
+            <div data-casual-result>
+                <dt>Najlepsza seria</dt>
+                <dd id="final-streak" class="stat-combo"></dd>
+            </div>
+
+            <div data-casual-result>
+                <dt>Celność odpowiedzi</dt>
+                <dd id="final-accuracy" class="stat-wave"></dd>
+            </div>
+
         </dl>
-        <div id="ranked-leaderboard" aria-live="polite" hidden></div>
-        <button id="restart" class="dialog-action restart-button" type="button"><span aria-hidden="true">🔄</span> Zagraj ponownie</button>
+
+        <div id="ranked-leaderboard"
+             aria-live="polite"
+             hidden>
+        </div>
+
+        <button id="restart"
+                class="dialog-action restart-button"
+                type="button">
+
+            <span aria-hidden="true">🔄</span>
+            Zagraj ponownie
+
+        </button>
+
     </dialog>
 
-    <footer class="site-footer">Ta strona została wygenerowana z pomocą AI</footer>
+    <footer class="site-footer">
+        Ta strona została wygenerowana z pomocą AI
+    </footer>
+
 </body>
 </html>
