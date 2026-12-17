@@ -11,18 +11,18 @@ layout: null
     <meta name="description" content="Math Heroes to gra do ćwiczenia mnożenia i dzielenia.">
     <meta name="theme-color" content="#0b0f19">
     <title>Math Heroes</title>
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./style.css?v={{ version }}">
 </head>
 <body>
     <main class="home panel">
         <span class="home-emblem" aria-hidden="true">⚔️</span>
         <h1>Math Heroes</h1>
         <nav class="home-modes" aria-label="Wybierz działanie">
-            <a class="home-mode" href="./gra.html?tryb=mnozenie">
+            <a class="home-mode" href="./gra.html?tryb=mnozenie&amp;v={{ version }}">
                 <span class="home-symbol" aria-hidden="true">×</span>
                 <span>Mnożenie</span>
             </a>
-            <a class="home-mode home-mode--division" href="./gra.html?tryb=dzielenie">
+            <a class="home-mode home-mode--division" href="./gra.html?tryb=dzielenie&amp;v={{ version }}">
                 <span class="home-symbol" aria-hidden="true">÷</span>
                 <span>Dzielenie</span>
             </a>
