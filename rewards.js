@@ -91,7 +91,10 @@ function createRewards(pairs, changeAppearance, updateHud) {
     
     // Sprawdzenie dostępności nagród
     function canUse() {
-        return match && !match.takingTurn && !match.over;
+        return match &&
+            !saving &&
+            !match.takingTurn &&
+            !match.over;
     }
 
     // Kolejność odblokowywania: 250 → 500 → 1000
@@ -120,13 +123,21 @@ function createRewards(pairs, changeAppearance, updateHud) {
 
     // Zakup prezentu
     function buy(pair) {
-        if (!canUse() || !dialog.open || !canBuy(pair)) return;
-
+        if (!canUse() || !dialog.open || !canBuy(pair)) {
+            return;
+        }
+    
+        // Zakup z zapisem na koncie gracza
+    
+        if (linked) return buySaved(pair);
+    
+        // Dotychczasowa obsługa lokalna
+    
         match.score -= pair.cost;
         owned.add(pair);
-
+    
         updateHud();
-
+    
         balance.textContent =
             `Kupiono parę. Pozostało ${match.score} pkt.`;
     }
