@@ -274,20 +274,9 @@ function showPopup(sprite, text, tone = '') {
 
 async function hitEnemy(solution) {
 
-    game.correct++;
-    game.combo++;
-
-    game.bestCombo = Math.max(
-        game.bestCombo,
-        game.combo
-    );
-
-    game.score += 10 + game.combo * 5;
-
-    const critical = game.combo >= 3;
-
-    const damage =
-        15 + Math.min(20, (game.combo - 1) * 3);
+    const combo = game.combo + 1;
+    const critical = combo >= 3;
+    const damage = 15 + Math.min(20, (combo - 1) * 3);
 
     showBanner(
         critical
@@ -301,7 +290,38 @@ async function hitEnemy(solution) {
         [critical ? 880 : 620, 'triangle', 0.18, 0.06, 1200]
     ]);
 
-    await delay(200);
+        if (isRankedMatch) {
+
+        game.score += 10 + combo * 5;
+        await delay(200);
+
+        } else {
+    
+            const defeated = enemy.hp > damage
+                ? 'none'
+                : enemy.isBoss ? 'boss' : 'enemy';
+    
+            try {
+    
+                const [saved] = await Promise.all([
+                    saveHit(combo, defeated),
+                    delay(200)
+                ]);
+    
+                game.score = saved.points;
+    
+            } catch (error) {
+    
+                game.attempts--;
+                ui.heroSprite.classList.remove('attack');
+                showBanner(error.message, 'miss');
+                return;
+            }
+        }
+
+    game.correct++;
+    game.combo = combo;
+    game.bestCombo = Math.max(game.bestCombo, combo);
 
     ui.slash.hidden = false;
     ui.enemySprite.classList.add('hit');
@@ -328,7 +348,7 @@ async function hitEnemy(solution) {
     // Pokonanie przeciwnika
 
     game.kills++;
-    game.score += enemy.isBoss ? 100 : 25;
+    if (isRankedMatch) game.score += enemy.isBoss ? 100 : 25;
 
     updateHud();
 
@@ -544,13 +564,13 @@ async function playTurn(event) {
 
 // Rozpoczęcie nowej rozgrywki
 
-function resetGame() {
+async function resetGame() {
 
     game = {
         hp: MAX_HEALTH,
         wave: 1,
         kills: 0,
-        score: 0,
+        score: progress?.points ?? 0,
         combo: 0,
         bestCombo: 0,
         attempts: 0,
@@ -573,7 +593,7 @@ function resetGame() {
             updateHud
         );
 
-        gifts.reset(game);
+        gifts.reset(game, progress);
     }
 
     ui.heroSprite.querySelector('.popup')?.remove();
@@ -586,6 +606,8 @@ function resetGame() {
     spawnEnemy();
     updateHud();
     generateQuestion();
+
+    return true;
 }
 
 // Generowanie gwiazd na niebie
@@ -703,9 +725,9 @@ ui.gameover.addEventListener('cancel', (event) => {
     event.preventDefault();
 });
 
-ui.restart.addEventListener('click', () => {
+ui.restart.addEventListener('click', async () => {
 
-    resetGame();
+    if (!await resetGame()) return;
 
     ui.gameover.close();
 
@@ -789,7 +811,7 @@ updateDifficulty();
 
 const matchStart = byId('match-start');
 
-function startMatch(ranked = false, nickname = '') {
+async function startMatch(ranked = false, nickname = '') {
 
     if (game) return;
 
@@ -797,7 +819,7 @@ function startMatch(ranked = false, nickname = '') {
     matchNickname = nickname;
 
     updateDifficulty();
-    resetGame();
+    if (!await resetGame()) return;
 
     matchStart.hidden = true;
 
@@ -814,8 +836,7 @@ if (matchStart) {
 
     byId('start-play').addEventListener(
         'click',
-        () => startMatch(),
-        { once: true }
+        () => startMatch()
     );
 
 } else {
@@ -848,3 +869,68 @@ window.addEventListener('pageshow', event => {
     }
 
 });
+
+// Pobieranie postępów gracza
+
+async function loadProgress() {
+
+    try {
+
+        return await PlayerProgress.load();
+
+    } catch (error) {
+
+        if (
+            error.status === 401 ||
+            !sessionStorage.getItem('math-heroes-session')
+        ) {
+            location.replace(
+                document.querySelector('.game-home').href
+            );
+        }
+
+        throw error;
+    }
+}
+
+// Zapisywanie punktów za trafienie
+
+async function saveHit(combo, defeated) {
+
+    try {
+
+        return await PlayerProgress.hit(combo, defeated);
+
+    } catch (error) {
+
+        const saved = await loadProgress();
+
+        const bonus = defeated === 'boss'
+            ? 100
+            : defeated === 'enemy' ? 25 : 0;
+
+        if (
+            !error.status &&
+            saved.points === game.score + 10 + combo * 5 + bonus
+        ) {
+            return saved;
+        }
+
+        if (
+            saved.points !== game.score ||
+            error.status === 409
+        ) {
+
+            game.score = saved.points;
+
+            gifts?.reset(game, saved);
+
+            refreshAppearance();
+            updateHud();
+        }
+
+        throw new Error(
+            'Nie zapisano trafienia. Spróbuj ponownie.'
+        );
+    }
+}
