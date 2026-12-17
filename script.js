@@ -4,16 +4,17 @@ const newNickInput = document.getElementById('new-nick-input');
 const gameModes = document.querySelector('.home-modes');
 
 btnNoNick.addEventListener('click', () => {
-    noNickForm.style.display = 'block';
+    btnNoNick.hidden = true;
+    noNickForm.hidden = false;
     newNickInput.focus();
 });
 
 noNickForm.addEventListener('submit', (event) => {
     event.preventDefault();
+
     const nick = newNickInput.value.trim();
     if (!nick) return;
 
-    noNickForm.style.display = 'none';
-    btnNoNick.style.display = 'none';
+    noNickForm.hidden = true;
     gameModes.style.display = '';
 });
