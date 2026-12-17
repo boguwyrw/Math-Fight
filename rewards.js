@@ -182,6 +182,7 @@ function createRewards(pairs, changeAppearance, updateHud) {
         balance.textContent = `Masz ${match.score} pkt`;
 
         basic.hidden = !selected;
+        basic.disabled = saving;
 
         for (const { pair, card, button, title } of cards) {
 
@@ -190,7 +191,7 @@ function createRewards(pairs, changeAppearance, updateHud) {
             const locked = !purchased && pair !== nextPair();
 
             button.disabled =
-                current || (!purchased && !canBuy(pair));
+                saving || current || (!purchased && !canBuy(pair));
 
             card.classList.toggle('chosen', current);
             card.classList.toggle('locked', locked);
@@ -270,13 +271,30 @@ function createRewards(pairs, changeAppearance, updateHud) {
     });
 
     // Funkcje dostępne dla battle.js
+        // Funkcje dostępne dla battle.js
+
     return {
 
-        reset(game) {
+        reset(game, progress) {
+
             match = game;
 
             owned.clear();
+
             selected = null;
+            saving = false;
+
+            linked = Boolean(progress);
+
+            // Przywracanie zakupionych nagród
+
+            if (linked) {
+
+                applyProgress(progress);
+
+                document.getElementById('gift-info').textContent =
+                    'Kupuj pary po kolei. Kupione pary zostają na Twoim koncie.';
+            }
 
             chest.hidden = false;
 
@@ -293,6 +311,6 @@ function createRewards(pairs, changeAppearance, updateHud) {
             return selected;
         },
 
-        isOpen: () => dialog.open
+        isOpen: () => dialog.open || saving
     };
 }
