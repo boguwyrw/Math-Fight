@@ -821,10 +821,29 @@ if (matchStart) {
     resetGame();
 }
 
-// Wyjście z gry kończy rozgrywkę i usuwa zdobyte prezenty
+// Powrót do menu bez pozostawiania gry w historii przeglądarki
+
+document.querySelector('.game-home').addEventListener('click', event => {
+
+    if (
+        event.button !== 0 ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey
+    ) return;
+
+    event.preventDefault();
+
+    window.location.replace(event.currentTarget.href);
+});
+
+// Zabezpieczenie przed przywróceniem poprzedniej rozgrywki
 
 window.addEventListener('pageshow', event => {
-    if (event.persisted && gifts) {
-        location.reload();
+
+    if (event.persisted && game) {
+        window.location.reload();
     }
+
 });
