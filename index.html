@@ -11,32 +11,108 @@ layout: null
     <meta name="description" content="Math Heroes to gra do ćwiczenia mnożenia i dzielenia.">
     <meta name="theme-color" content="#0b0f19">
     <title>Math Heroes</title>
+
     <script src="./script.js?v={{ version }}" defer></script>
     <link rel="stylesheet" href="./style.css?v={{ version }}">
 </head>
+
 <body>
     <main class="home panel">
+
         <span class="home-emblem" aria-hidden="true">⚔️</span>
-        <h1>Math Heroes</h1>   
-        <button type="button" id="btn-no-nick">Nie mam Nicka</button>
+
+        <h1>Math Heroes</h1>
+
+        <div id="nick-choices">
+
+            <button type="button" id="btn-have-nick">
+                Mam Nick
+            </button>
+
+            <button type="button" id="btn-no-nick">
+                Nie mam Nicka
+            </button>
+
+        </div>
 
         <form id="no-nick-form" hidden>
-            <label for="new-nick-input">Wpisz swój nick:</label>
-            <input type="text" id="new-nick-input" name="nick" maxlength="16" required>
-            <button type="submit" id="btn-start">Start</button>
+
+            <label for="new-nick-input">
+                Wpisz swój nick
+            </label>
+
+            <input id="new-nick-input"
+                   type="text"
+                   name="nick"
+                   autocomplete="username"
+                   autocapitalize="none"
+                   spellcheck="false"
+                   maxlength="16"
+                   required>
+
+            <fieldset id="pin-fields" hidden disabled>
+
+                <legend>PIN</legend>
+
+                <input id="pin-first"
+                       type="password"
+                       inputmode="numeric"
+                       maxlength="4"
+                       pattern="[0-9]{4}"
+                       placeholder="••••"
+                       aria-label="Pierwsze 4 cyfry PIN-u"
+                       required>
+
+                <input id="pin-second"
+                       type="password"
+                       inputmode="numeric"
+                       maxlength="4"
+                       pattern="[0-9]{4}"
+                       placeholder="••••"
+                       aria-label="Ostatnie 4 cyfry PIN-u"
+                       required>
+
+            </fieldset>
+
+            <p id="nick-error" role="alert"></p>
+
+            <button type="submit" id="btn-start">
+                Start
+            </button>
+
+            <button type="button" id="btn-back">
+                Wstecz
+            </button>
+
         </form>
 
-        <nav class="home-modes" aria-label="Wybierz działanie" style="display: none;">
-            <a class="home-mode" href="./gra.html?tryb=mnozenie&amp;v={{ version }}">
+        <nav class="home-modes"
+             aria-label="Wybierz działanie"
+             style="display: none;">
+
+            <a class="home-mode"
+               href="./gra.html?tryb=mnozenie&amp;v={{ version }}">
+
                 <span class="home-symbol" aria-hidden="true">×</span>
                 <span>Mnożenie</span>
+
             </a>
-            <a class="home-mode home-mode--division" href="./gra.html?tryb=dzielenie&amp;v={{ version }}">
+
+            <a class="home-mode home-mode--division"
+               href="./gra.html?tryb=dzielenie&amp;v={{ version }}">
+
                 <span class="home-symbol" aria-hidden="true">÷</span>
                 <span>Dzielenie</span>
+
             </a>
+
         </nav>
+
     </main>
-    <footer class="site-footer">Ta strona została wygenerowana z pomocą AI</footer>
+
+    <footer class="site-footer">
+        Ta strona została wygenerowana z pomocą AI
+    </footer>
+
 </body>
 </html>
