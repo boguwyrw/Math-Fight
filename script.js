@@ -21,7 +21,7 @@ function openForm(login) {
     fields.hidden = !login;
     fields.disabled = !login;
 
-    nickInput.maxLength = login ? 12 : 16;
+    nickInput.maxLength = 12;
 
     form.hidden = false;
     nickInput.focus();
@@ -76,6 +76,8 @@ form.onsubmit = async event => {
     }
 
     // Mam Nick
+    
+    if (fields.disabled && !(await registerPlayer(nick))) return;
 
     if (!fields.disabled) {
 
@@ -136,3 +138,155 @@ form.onsubmit = async event => {
 
     document.querySelector('.home-modes').style.display = '';
 };
+
+// Nie mam Nicka
+
+let newPlayer = null;
+
+const nickLabel = form.querySelector('label');
+const pinBox = document.createElement('div');
+
+pinBox.setAttribute('role', 'status');
+pinBox.hidden = true;
+
+message.before(pinBox);
+
+// Przywracanie formularza
+
+form.addEventListener('reset', () => {
+
+    newPlayer = null;
+
+    pinBox.hidden = true;
+    pinBox.textContent = '';
+
+    nickLabel.textContent = 'Wpisz swój nick';
+    nickInput.readOnly = false;
+
+    start.textContent = 'Start';
+});
+
+// Rejestracja gracza
+
+async function registerPlayer(nick) {
+
+    if (!/^\S{1,12}$/u.test(nick)) {
+
+        message.textContent =
+            'Nick musi mieć 1–12 znaków bez spacji.';
+
+        return false;
+    }
+
+    start.disabled = true;
+    back.disabled = true;
+    nickInput.readOnly = true;
+
+    message.textContent = '';
+
+    try {
+
+        const path = newPlayer
+            ? '/login'
+            : '/register';
+
+        const response = await fetch(
+            'https://math-heroes.boguwyrw.workers.dev' + path,
+            {
+                method: 'POST',
+
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+
+                body: JSON.stringify(
+                    newPlayer ?? { nick }
+                )
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+
+            message.textContent =
+                data.error || 'Spróbuj ponownie.';
+
+            return false;
+        }
+
+        // Wyświetlenie wygenerowanego PIN-u
+
+        if (!newPlayer) {
+
+            const { pin } = data;
+
+            if (
+                typeof pin !== 'string' ||
+                !/^\d{8}$/.test(pin)
+            ) {
+
+                message.textContent =
+                    'Serwer nie zwrócił prawidłowego PIN-u.';
+
+                return false;
+            }
+
+            newPlayer = {
+                nick: data.nick || nick,
+                pin
+            };
+
+            nickLabel.textContent = 'Konto utworzone';
+
+            nickInput.value = newPlayer.nick;
+
+            const code = document.createElement('h2');
+
+            code.textContent =
+                pin.slice(0, 4) + ' ' + pin.slice(4);
+
+            pinBox.replaceChildren(
+                'Zapisz PIN. Zobaczysz go tylko raz.',
+                code
+            );
+
+            pinBox.hidden = false;
+
+            start.textContent = 'Mam zapisany PIN';
+
+            return false;
+        }
+
+        // Automatyczne logowanie
+
+        if (!data.token) {
+
+            message.textContent =
+                'Nie udało się zalogować. Spróbuj ponownie.';
+
+            return false;
+        }
+
+        sessionStorage.setItem(
+            'math-heroes-session',
+            data.token
+        );
+
+        return true;
+
+    } catch {
+
+        message.textContent =
+            'Nie udało się połączyć. Spróbuj ponownie.';
+
+        return false;
+
+    } finally {
+
+        nickInput.readOnly = Boolean(newPlayer);
+
+        start.disabled = false;
+        back.disabled = false;
+    }
+}
